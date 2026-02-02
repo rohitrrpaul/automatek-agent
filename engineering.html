@@ -157,39 +157,106 @@
 
 <section class="grid two-col">
     <article class="card">
-        <h2 class="section-title">Work Breakdown Structure</h2>
-        <details open>
-            <summary class="badge">Process Engineering <span class="pill success">62%</span></summary>
-            <div class="page-subtitle">P&amp;IDs, line list, equipment datasheets</div>
-        </details>
-        <details>
-            <summary class="badge">Mechanical <span class="pill warn">44%</span></summary>
-            <div class="page-subtitle">GA drawings, rotating equipment</div>
-        </details>
-        <details>
-            <summary class="badge">Piping <span class="pill warn">38%</span></summary>
-            <div class="page-subtitle">Isometrics, stress analysis</div>
-        </details>
-        <details>
-            <summary class="badge">Electrical <span class="pill success">55%</span></summary>
-            <div class="page-subtitle">SLD, cable schedule</div>
-        </details>
-        <details>
-            <summary class="badge">Instrumentation <span class="pill warn">41%</span></summary>
-            <div class="page-subtitle">IO list, loop diagrams</div>
-        </details>
-        <details>
-            <summary class="badge">Civil / Structural <span class="pill success">58%</span></summary>
-            <div class="page-subtitle">Foundation, steel detailing</div>
-        </details>
-        <details>
-            <summary class="badge">Layout &amp; Interface <span class="pill warn">40%</span></summary>
-            <div class="page-subtitle">3D layout, equipment interfaces</div>
-        </details>
-        <details>
-            <summary class="badge">Calculations &amp; Reports <span class="pill warn">36%</span></summary>
-            <div class="page-subtitle">Design calculations, reports</div>
-        </details>
+        <div class="wbs-header">
+            <div>
+                <h2 class="section-title">Work Breakdown Structure</h2>
+                <div class="page-subtitle">Discipline ownership, completion, and focus areas.</div>
+            </div>
+            <div class="wbs-legend">
+                <span class="dot on-track"></span> On Track
+                <span class="dot at-risk"></span> At Risk
+            </div>
+        </div>
+        <div class="wbs-board">
+            <div class="wbs-card on-track">
+                <div class="wbs-card-header">
+                    <div>
+                        <div class="wbs-title">Process Engineering</div>
+                        <div class="wbs-owner">Owner: Lead Process</div>
+                    </div>
+                    <div class="wbs-score">62%</div>
+                </div>
+                <div class="wbs-bar"><span style="width:62%"></span></div>
+                <div class="wbs-meta">P&amp;IDs, line list, equipment datasheets</div>
+            </div>
+            <div class="wbs-card at-risk">
+                <div class="wbs-card-header">
+                    <div>
+                        <div class="wbs-title">Mechanical</div>
+                        <div class="wbs-owner">Owner: Mech Lead</div>
+                    </div>
+                    <div class="wbs-score">44%</div>
+                </div>
+                <div class="wbs-bar"><span style="width:44%"></span></div>
+                <div class="wbs-meta">GA drawings, rotating equipment</div>
+            </div>
+            <div class="wbs-card at-risk">
+                <div class="wbs-card-header">
+                    <div>
+                        <div class="wbs-title">Piping</div>
+                        <div class="wbs-owner">Owner: Piping Lead</div>
+                    </div>
+                    <div class="wbs-score">38%</div>
+                </div>
+                <div class="wbs-bar"><span style="width:38%"></span></div>
+                <div class="wbs-meta">Isometrics, stress analysis</div>
+            </div>
+            <div class="wbs-card on-track">
+                <div class="wbs-card-header">
+                    <div>
+                        <div class="wbs-title">Electrical</div>
+                        <div class="wbs-owner">Owner: Elec Lead</div>
+                    </div>
+                    <div class="wbs-score">55%</div>
+                </div>
+                <div class="wbs-bar"><span style="width:55%"></span></div>
+                <div class="wbs-meta">SLD, cable schedule</div>
+            </div>
+            <div class="wbs-card at-risk">
+                <div class="wbs-card-header">
+                    <div>
+                        <div class="wbs-title">Instrumentation</div>
+                        <div class="wbs-owner">Owner: Inst Lead</div>
+                    </div>
+                    <div class="wbs-score">41%</div>
+                </div>
+                <div class="wbs-bar"><span style="width:41%"></span></div>
+                <div class="wbs-meta">IO list, loop diagrams</div>
+            </div>
+            <div class="wbs-card on-track">
+                <div class="wbs-card-header">
+                    <div>
+                        <div class="wbs-title">Civil / Structural</div>
+                        <div class="wbs-owner">Owner: Civil Lead</div>
+                    </div>
+                    <div class="wbs-score">58%</div>
+                </div>
+                <div class="wbs-bar"><span style="width:58%"></span></div>
+                <div class="wbs-meta">Foundation, steel detailing</div>
+            </div>
+            <div class="wbs-card at-risk">
+                <div class="wbs-card-header">
+                    <div>
+                        <div class="wbs-title">Layout &amp; Interface</div>
+                        <div class="wbs-owner">Owner: Layout Lead</div>
+                    </div>
+                    <div class="wbs-score">40%</div>
+                </div>
+                <div class="wbs-bar"><span style="width:40%"></span></div>
+                <div class="wbs-meta">3D layout, equipment interfaces</div>
+            </div>
+            <div class="wbs-card at-risk">
+                <div class="wbs-card-header">
+                    <div>
+                        <div class="wbs-title">Calculations &amp; Reports</div>
+                        <div class="wbs-owner">Owner: Design Office</div>
+                    </div>
+                    <div class="wbs-score">36%</div>
+                </div>
+                <div class="wbs-bar"><span style="width:36%"></span></div>
+                <div class="wbs-meta">Design calculations, reports</div>
+            </div>
+        </div>
     </article>
     <article class="card">
         <h2 class="section-title">Engineering Schedule Snapshot</h2>
