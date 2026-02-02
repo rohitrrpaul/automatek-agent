@@ -1,0 +1,353 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dci | EPC AI Project Management</title>
+    <meta name="description" content="Enterprise AI-driven EPC Project Management System">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="assets/epc-ui.css" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">A</div>
+            <div>
+                <div class="brand-title">Automatek</div>
+                <div class="page-subtitle">Enterprise PM Suite</div>
+            </div>
+        </div>
+        
+
+        <div class='nav-section'>
+            <div class='nav-title'>Project Workspace</div>
+            <a class='nav-link ' href='dashboard.html'><span class='icon'>⌂</span>Dashboard</a>
+            <a class='nav-link ' href='project-summary.html'><span class='icon'>▣</span>Project Summary</a>
+        </div>
+        <div class='nav-section'>
+            <div class='nav-title'>Documentation</div>
+            <a class='nav-link ' href='documents.html'><span class='icon'>▢</span>Documents</a>
+            <a class='nav-link active' href='dci.html'><span class='icon'>▤</span>DCI</a>
+            <a class='nav-link ' href='crs.html'><span class='icon'>◑</span>CRS</a>
+            <a class='nav-link ' href='emails.html'><span class='icon'>✉</span>Email &amp; Comms</a>
+        </div>
+        <div class='nav-section'>
+            <div class='nav-title'>Execution</div>
+            <a class='nav-link ' href='engineering.html'><span class='icon'>⚙</span>Engineering</a>
+            <a class='nav-link ' href='procurement.html'><span class='icon'>⛓</span>Procurement</a>
+            <a class='nav-link ' href='vendors.html'><span class='icon'>◴</span>Vendors</a>
+            <a class='nav-link ' href='manufacturing.html'><span class='icon'>▥</span>Manufacturing</a>
+            <a class='nav-link ' href='construction.html'><span class='icon'>▧</span>Construction</a>
+        </div>
+        <div class='nav-section'>
+            <div class='nav-title'>Control</div>
+            <a class='nav-link ' href='gantt.html'><span class='icon'>▨</span>Gantt Chart</a>
+            <a class='nav-link ' href='scurve.html'><span class='icon'>∿</span>S-Curve</a>
+            <a class='nav-link ' href='cost.html'><span class='icon'>$</span>Cost Monitoring</a>
+            <a class='nav-link ' href='ncr.html'><span class='icon'>!</span>NCR Management</a>
+            <a class='nav-link ' href='customer.html'><span class='icon'>◔</span>Customer Panel</a>
+            <a class='nav-link ' href='audit.html'><span class='icon'>◷</span>Audit Logs</a>
+        </div>
+        <div class='nav-section'>
+            <div class='nav-title'>Administration</div>
+            <a class='nav-link ' href='clients.html'><span class='icon'>◎</span>Client Master</a>
+            <a class='nav-link ' href='projects.html'><span class='icon'>▦</span>Project Master</a>
+            <a class='nav-link ' href='settings.html'><span class='icon'>⚒</span>Settings</a>
+        </div>
+    
+    </aside>
+    <div class="content">
+        
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="icon-button" type="button" id="sidebarToggle" aria-label="Toggle sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="#1f2a37" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </button>
+        <div class="project-select">
+            <label for="projectSelector" class="page-subtitle">Project</label>
+            <select id="projectSelector" aria-label="Select active project">
+                <option>PRJ-2045 | Atlas Modular Plant</option>
+                <option>PRJ-2046 | Orion Compressor Skid</option>
+                <option>PRJ-2047 | Vega Fabrication Yard</option>
+            </select>
+        </div>
+        <span class="status-pill">On Track</span>
+    </div>
+    <div class="topbar-right">
+
+        <button class="icon-button" type="button" id="assistantToggle" aria-label="AI assistant panel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="6" width="16" height="12" rx="2" stroke="#1f2a37" stroke-width="1.6" />
+                <circle cx="9" cy="12" r="1.2" stroke="#1f2a37" stroke-width="1.6" />
+                <circle cx="15" cy="12" r="1.2" stroke="#1f2a37" stroke-width="1.6" />
+                <path d="M8 16h8" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M12 6V4" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+        </button>
+
+
+        <button class="icon-button" type="button" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3a5 5 0 00-5 5v2.2c0 .8-.3 1.6-.9 2.2L5 13.5h14l-1.1-1.1c-.6-.6-.9-1.4-.9-2.2V8a5 5 0 00-5-5z" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.5 17a2.5 2.5 0 005 0" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+        </button>
+        <div class="profile" id="profileMenu">
+            <button class="profile-btn" type="button" aria-haspopup="true" aria-expanded="false">
+                <div class="profile-avatar" aria-hidden="true">RP</div>
+                <div>
+                    <div style="font-size: 12px; font-weight: 600;">Rohit Paul</div>
+                    <div class="page-subtitle">Program Director</div>
+                </div>
+            </button>
+            <div class="profile-menu" role="menu">
+                <a href="pages-profile.html">My Profile</a>
+                <a href="settings.html">Account Settings</a>
+                <a href="audit.html">Recent Activity</a>
+                <a href="auth-logout.html">Sign Out</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+        <div class="content-body">
+        <main class="page">
+            
+<section class="page-header">
+    <div>
+        <h1>Document Control Index (DCI)</h1>
+        <div class="page-subtitle">Formal register for document submissions and approvals.</div>
+    </div>
+    <div class="actions">
+        <button class="btn" type="button" data-modal-open="dciEdit">Edit DCI</button>
+        <button class="btn" type="button">Generate PDF</button>
+        <button class="btn primary" type="button" data-confirm="Send DCI for client approval?">Send for Client Approval</button>
+    </div>
+</section>
+
+<section class="card">
+    <h2 class="section-title">Documentation Hub</h2>
+    <div class="quick-actions">
+        <a class="btn" href="documents.html">Documents</a>
+        <a class="btn primary" href="dci.html">DCI Register</a>
+        <a class="btn" href="crs.html">CRS Tracker</a>
+        <a class="btn" href="emails.html">Email &amp; Comms</a>
+    </div>
+    <div class="page-subtitle" style="margin-top: 8px;">Cross-reference approvals with uploaded files and client comments.</div>
+</section>
+
+<section class="card">
+    <h2 class="section-title">DCI Header (Inline Separator Installation)</h2>
+    <div class="grid two-col">
+        <table class="table table-wrap" aria-label="DCI header">
+            <tbody>
+                <tr><th>End User</th><td>Oil and Natural Gas Corporation</td></tr>
+                <tr><th>EPC Contractor</th><td>Carlton Industrial Engineers</td></tr>
+                <tr><th>Project Title</th><td>Installation of Inline Separator (Deliquidizer) at B192-5 Wellhead Platform</td></tr>
+                <tr><th>Document</th><td>Document Control Register</td></tr>
+                <tr><th>Doc No.</th><td>ONGC-B192-5-PR-DO-DCR-R-01</td></tr>
+            </tbody>
+        </table>
+        <div class="table-scroll" aria-label="Revision block scroll">
+        <table class="table" aria-label="Revision block">
+            <thead>
+                <tr>
+                    <th>Rev</th>
+                    <th>Date</th>
+                    <th>Purpose of Issue</th>
+                    <th>Prepared By</th>
+                    <th>Checked By</th>
+                    <th>Approved By</th>
+                    <th>Client Approval</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>0</td>
+                    <td>15-Oct-2025</td>
+                    <td>Issued for Review</td>
+                    <td>SS</td>
+                    <td>HJ</td>
+                    <td>VT</td>
+                    <td>-</td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+    <div class="page-subtitle" style="margin-top: 8px;">Header and revision block follow the DCI list format from the provided DCR sheet.</div>
+</section>
+
+<section class="card">
+    <h2 class="section-title">Document Control Register (DCR)</h2>
+    <div class="table-scroll" aria-label="DCR table scroll">
+    <table class="table" aria-label="DCR table">
+        <thead>
+            <tr>
+                <th rowspan="2">Sl. No.</th>
+                <th rowspan="2">Drawing / Document Identification No.</th>
+                <th rowspan="2">Item Description</th>
+                <th rowspan="2">Status</th>
+                <th rowspan="2">Latest Rev Status</th>
+                <th colspan="3">REV-0</th>
+                <th colspan="3">REV-1</th>
+                <th colspan="3">REV-2</th>
+            </tr>
+            <tr>
+                <th>Submission Date</th>
+                <th>Submission Transmittal No.</th>
+                <th>Comments Date / Transmittal No.</th>
+                <th>Submission Date</th>
+                <th>Submission Transmittal No.</th>
+                <th>Comments Date / Transmittal No.</th>
+                <th>Submission Date</th>
+                <th>Submission Transmittal No.</th>
+                <th>Comments Date / Transmittal No.</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>ONGC-B192-5-PR-DO-DCR-R-01</td>
+                <td>Document Control Register</td>
+                <td><span class="pill success">Approved</span></td>
+                <td>Approved</td>
+                <td>15-Oct-2025</td>
+                <td>DCR/TR/01</td>
+                <td>31-Oct-2025</td>
+                <td>21-Nov-2025</td>
+                <td>DCR/TR/02</td>
+                <td>28-Nov-2025</td>
+                <td>--</td>
+                <td>--</td>
+                <td>--</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>ONGC-B192-5-PR-ME-IS-001</td>
+                <td>Inline Separator GA Drawing</td>
+                <td><span class="pill warn">In Review</span></td>
+                <td>Rev A</td>
+                <td>18-Oct-2025</td>
+                <td>ME/TR/04</td>
+                <td>--</td>
+                <td>--</td>
+                <td>--</td>
+                <td>--</td>
+                <td>--</td>
+                <td>--</td>
+                <td>--</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>ONGC-B192-5-PR-PR-PID-002</td>
+                <td>P&amp;ID Rev A</td>
+                <td><span class="pill warn">In Review</span></td>
+                <td>Rev A</td>
+                <td>20-Oct-2025</td>
+                <td>PR/TR/07</td>
+                <td>--</td>
+                <td>--</td>
+                <td>--</td>
+                <td>--</td>
+                <td>--</td>
+                <td>--</td>
+                <td>--</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+</section>
+
+        
+<section class="card">
+    <h2 class="section-title">DCI Workflow</h2>
+    <div class="grid two-col">
+        <div>
+            <div class="badge">Populate from uploaded docs</div>
+            <div class="badge">Auto-assign numbers & revisions</div>
+            <div class="badge">Detect duplicates & gaps</div>
+            <div class="badge">Human review before final save</div>
+        </div>
+        <div>
+            <table class="table" aria-label="Approval turnaround">
+                <thead><tr><th>Approval Turnaround</th><th>Target</th></tr></thead>
+                <tbody>
+                    <tr><td>Client review SLA</td><td>7 business days</td></tr>
+                    <tr><td>Internal QA check</td><td>48 hours</td></tr>
+                    <tr><td>Escalation trigger</td><td>Day 10</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="page-subtitle" style="margin-top:8px;">AI drafts approval email, allows CC selection, and logs the final submission.</div>
+</section>
+
+<div class="modal" id="dciEdit" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-modal-close="dciEdit"></div>
+    <div class="modal-card">
+        <h3>Edit DCI Entry</h3>
+        <div class="modal-grid">
+            <div><label>Document ID</label><input type="text" placeholder="ONGC-B192-5-PR-DO-DCR-R-01"></div>
+            <div><label>Item Description</label><input type="text" placeholder="Document Control Register"></div>
+            <div><label>Status</label><select><option>Approved</option><option>In Review</option><option>Rejected</option></select></div>
+            <div><label>Latest Rev Status</label><input type="text" placeholder="Rev A"></div>
+            <div><label>Submission Date (Rev-0)</label><input type="text" placeholder="15-Oct-2025"></div>
+            <div><label>Transmittal No. (Rev-0)</label><input type="text" placeholder="DCR/TR/01"></div>
+            <div style="grid-column: 1 / -1;"><label>Comments / Remarks</label><textarea rows="3" placeholder="Add remarks"></textarea></div>
+        </div>
+        <div class="actions" style="justify-content: flex-end; margin-top: 12px;">
+            <button class="btn" type="button" data-modal-close="dciEdit">Cancel</button>
+            <button class="btn primary" type="button">Save Changes</button>
+        </div>
+    </div>
+</div>
+
+</main>
+
+        <aside class="assistant-panel" id="assistantPanel">
+            <div class="assistant-header">
+                <div>
+                    <div class="assistant-title">AI Assistant</div>
+                    <div class="page-subtitle">Project-aware insights and actions</div>
+                </div>
+                <button class="icon-button" type="button" id="assistantClose" aria-label="Close assistant">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6l-12 12" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="assistant-content">
+                <div class="assistant-card">
+                    <div class="section-title">AI Summary</div>
+                    <div class="page-subtitle">Pending client approvals: 3 DCI items. Vendor delay risk: Vega Fabricators (+6 days). Cost incurred: $18.6M.</div>
+                </div>
+                <div class="assistant-card">
+                    <div class="section-title">Suggested Actions</div>
+                    <div class="list-item">Escalate DCI approvals to client director</div>
+                    <div class="list-item">Issue expedite RFQ for mechanical package</div>
+                    <div class="list-item">Update Gantt with revised fabrication ETA</div>
+                </div>
+                <div class="assistant-card">
+                    <div class="section-title">Recent Queries</div>
+                    <div class="list-item">What is pending from client?</div>
+                    <div class="list-item">Which vendor is delayed?</div>
+                    <div class="list-item">How much cost incurred till date?</div>
+                </div>
+            </div>
+            <div class="assistant-chat">
+                <input type="text" placeholder="Ask the AI Assistant..." aria-label="AI assistant prompt">
+                <button class="btn primary" type="button">Send</button>
+            </div>
+        </aside>
+    </div>
+</div>
+<script src="assets/epc-ui.js"></script>
+</body>
+</html>

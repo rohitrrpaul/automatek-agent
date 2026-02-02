@@ -1,0 +1,227 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Documents | EPC AI Project Management</title>
+    <meta name="description" content="Enterprise AI-driven EPC Project Management System">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="assets/epc-ui.css" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">A</div>
+            <div>
+                <div class="brand-title">Automatek</div>
+                <div class="page-subtitle">Enterprise PM Suite</div>
+            </div>
+        </div>
+        
+
+        <div class='nav-section'>
+            <div class='nav-title'>Project Workspace</div>
+            <a class='nav-link ' href='dashboard.html'><span class='icon'>⌂</span>Dashboard</a>
+            <a class='nav-link ' href='project-summary.html'><span class='icon'>▣</span>Project Summary</a>
+        </div>
+        <div class='nav-section'>
+            <div class='nav-title'>Documentation</div>
+            <a class='nav-link active' href='documents.html'><span class='icon'>▢</span>Documents</a>
+            <a class='nav-link ' href='dci.html'><span class='icon'>▤</span>DCI</a>
+            <a class='nav-link ' href='crs.html'><span class='icon'>◑</span>CRS</a>
+            <a class='nav-link ' href='emails.html'><span class='icon'>✉</span>Email &amp; Comms</a>
+        </div>
+        <div class='nav-section'>
+            <div class='nav-title'>Execution</div>
+            <a class='nav-link ' href='engineering.html'><span class='icon'>⚙</span>Engineering</a>
+            <a class='nav-link ' href='procurement.html'><span class='icon'>⛓</span>Procurement</a>
+            <a class='nav-link ' href='vendors.html'><span class='icon'>◴</span>Vendors</a>
+            <a class='nav-link ' href='manufacturing.html'><span class='icon'>▥</span>Manufacturing</a>
+            <a class='nav-link ' href='construction.html'><span class='icon'>▧</span>Construction</a>
+        </div>
+        <div class='nav-section'>
+            <div class='nav-title'>Control</div>
+            <a class='nav-link ' href='gantt.html'><span class='icon'>▨</span>Gantt Chart</a>
+            <a class='nav-link ' href='scurve.html'><span class='icon'>∿</span>S-Curve</a>
+            <a class='nav-link ' href='cost.html'><span class='icon'>$</span>Cost Monitoring</a>
+            <a class='nav-link ' href='ncr.html'><span class='icon'>!</span>NCR Management</a>
+            <a class='nav-link ' href='customer.html'><span class='icon'>◔</span>Customer Panel</a>
+            <a class='nav-link ' href='audit.html'><span class='icon'>◷</span>Audit Logs</a>
+        </div>
+        <div class='nav-section'>
+            <div class='nav-title'>Administration</div>
+            <a class='nav-link ' href='clients.html'><span class='icon'>◎</span>Client Master</a>
+            <a class='nav-link ' href='projects.html'><span class='icon'>▦</span>Project Master</a>
+            <a class='nav-link ' href='settings.html'><span class='icon'>⚒</span>Settings</a>
+        </div>
+    
+    </aside>
+    <div class="content">
+        
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="icon-button" type="button" id="sidebarToggle" aria-label="Toggle sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="#1f2a37" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </button>
+        <div class="project-select">
+            <label for="projectSelector" class="page-subtitle">Project</label>
+            <select id="projectSelector" aria-label="Select active project">
+                <option>PRJ-2045 | Atlas Modular Plant</option>
+                <option>PRJ-2046 | Orion Compressor Skid</option>
+                <option>PRJ-2047 | Vega Fabrication Yard</option>
+            </select>
+        </div>
+        <span class="status-pill">On Track</span>
+    </div>
+    <div class="topbar-right">
+
+        <button class="icon-button" type="button" id="assistantToggle" aria-label="AI assistant panel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="6" width="16" height="12" rx="2" stroke="#1f2a37" stroke-width="1.6" />
+                <circle cx="9" cy="12" r="1.2" stroke="#1f2a37" stroke-width="1.6" />
+                <circle cx="15" cy="12" r="1.2" stroke="#1f2a37" stroke-width="1.6" />
+                <path d="M8 16h8" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M12 6V4" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+        </button>
+
+
+        <button class="icon-button" type="button" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3a5 5 0 00-5 5v2.2c0 .8-.3 1.6-.9 2.2L5 13.5h14l-1.1-1.1c-.6-.6-.9-1.4-.9-2.2V8a5 5 0 00-5-5z" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.5 17a2.5 2.5 0 005 0" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+        </button>
+        <div class="profile" id="profileMenu">
+            <button class="profile-btn" type="button" aria-haspopup="true" aria-expanded="false">
+                <div class="profile-avatar" aria-hidden="true">RP</div>
+                <div>
+                    <div style="font-size: 12px; font-weight: 600;">Rohit Paul</div>
+                    <div class="page-subtitle">Program Director</div>
+                </div>
+            </button>
+            <div class="profile-menu" role="menu">
+                <a href="pages-profile.html">My Profile</a>
+                <a href="settings.html">Account Settings</a>
+                <a href="audit.html">Recent Activity</a>
+                <a href="auth-logout.html">Sign Out</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+        <div class="content-body">
+        <main class="page">
+            
+<section class="page-header">
+    <div>
+        <h1>Document Upload & Intelligence</h1>
+        <div class="page-subtitle">AI-assisted classification and revision tracking.</div>
+    </div>
+    <div class="actions">
+        <a class="btn" href="dci.html">Open DCI</a>
+        <button class="btn primary" type="button">Upload Document</button>
+    </div>
+</section>
+
+<section class="card">
+    <h2 class="section-title">Documentation Hub</h2>
+    <div class="quick-actions">
+        <a class="btn primary" href="documents.html">Documents</a>
+        <a class="btn" href="dci.html">DCI Register</a>
+        <a class="btn" href="crs.html">CRS Tracker</a>
+        <a class="btn" href="emails.html">Email &amp; Comms</a>
+    </div>
+    <div class="page-subtitle" style="margin-top: 8px;">Navigate across document control, comment resolution, and client correspondence.</div>
+</section>
+
+<section class="card">
+    <div class="upload-area">
+        Drag & drop EPC documents here or click to browse. AI will auto-classify, tag discipline, and route for approval.
+    </div>
+</section>
+
+<section class="card">
+    <h2 class="section-title">Uploaded Documents</h2>
+    <table class="table" aria-label="Uploaded documents">
+        <thead><tr><th>Document Name</th><th>Type</th><th>Discipline</th><th>Revision</th><th>Status</th><th>AI Classification</th></tr></thead>
+        <tbody>
+            <tr><td>PID-2045-A1</td><td>Drawing</td><td>Process</td><td>Rev B</td><td><span class="pill success">Approved</span></td><td><span class="badge">97% confidence</span></td></tr>
+            <tr><td>EQ-List-2045</td><td>List</td><td>Mechanical</td><td>Rev A</td><td><span class="pill warn">In Review</span></td><td><span class="badge">91% confidence</span></td></tr>
+            <tr><td>GA-Layout-2046</td><td>Drawing</td><td>Civil</td><td>Rev C</td><td><span class="pill danger">Rejected</span></td><td><span class="badge">88% confidence</span></td></tr>
+        </tbody>
+    </table>
+</section>
+
+        
+<section class="card">
+    <h2 class="section-title">AI Document Intelligence</h2>
+    <div class="grid two-col">
+        <div>
+            <div class="badge">Auto-classify by discipline</div>
+            <div class="badge">Extract metadata & tags</div>
+            <div class="badge">Detect missing inputs</div>
+            <div class="badge">Identify inconsistencies</div>
+        </div>
+        <div>
+            <table class="table" aria-label="Supported document types">
+                <thead><tr><th>Supported Formats</th><th>Examples</th></tr></thead>
+                <tbody>
+                    <tr><td>PDF</td><td>Drawings, reports</td></tr>
+                    <tr><td>Excel</td><td>BOQ, line list</td></tr>
+                    <tr><td>Word</td><td>Specifications, procedures</td></tr>
+                    <tr><td>Scanned</td><td>Legacy drawings</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+</main>
+
+        <aside class="assistant-panel" id="assistantPanel">
+            <div class="assistant-header">
+                <div>
+                    <div class="assistant-title">AI Assistant</div>
+                    <div class="page-subtitle">Project-aware insights and actions</div>
+                </div>
+                <button class="icon-button" type="button" id="assistantClose" aria-label="Close assistant">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6l-12 12" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="assistant-content">
+                <div class="assistant-card">
+                    <div class="section-title">AI Summary</div>
+                    <div class="page-subtitle">Pending client approvals: 3 DCI items. Vendor delay risk: Vega Fabricators (+6 days). Cost incurred: $18.6M.</div>
+                </div>
+                <div class="assistant-card">
+                    <div class="section-title">Suggested Actions</div>
+                    <div class="list-item">Escalate DCI approvals to client director</div>
+                    <div class="list-item">Issue expedite RFQ for mechanical package</div>
+                    <div class="list-item">Update Gantt with revised fabrication ETA</div>
+                </div>
+                <div class="assistant-card">
+                    <div class="section-title">Recent Queries</div>
+                    <div class="list-item">What is pending from client?</div>
+                    <div class="list-item">Which vendor is delayed?</div>
+                    <div class="list-item">How much cost incurred till date?</div>
+                </div>
+            </div>
+            <div class="assistant-chat">
+                <input type="text" placeholder="Ask the AI Assistant..." aria-label="AI assistant prompt">
+                <button class="btn primary" type="button">Send</button>
+            </div>
+        </aside>
+    </div>
+</div>
+<script src="assets/epc-ui.js"></script>
+</body>
+</html>
