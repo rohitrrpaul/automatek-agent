@@ -240,6 +240,10 @@ button, select, input, textarea { font: inherit; }
     color: #ffffff;
     font-weight: 600;
 }
+.nav-link.workflow-link,
+.nav-link.workflow-link.active {
+    font-weight: 400;
+}
 .nav-link.active .icon,
 .nav-link:hover .icon { color: #e5e7eb; }
 

@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Workflow Builder | EPC AI Project Management</title>
+    <meta name="description" content="Enterprise workflow builder for EPC and manufacturing automation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="assets/epc-ui.css" rel="stylesheet">
+    <style>
+        .workflow-builder {
+            font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+        .workflow-toolbar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .workflow-toolbar .spacer {
+            flex: 1 1 auto;
+        }
+        .workflow-toolbar input,
+        .workflow-toolbar select {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 12px;
+            background: var(--surface);
+        }
+        .workflow-toolbar .status-pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #1e3a8a;
+            background: rgba(37, 99, 235, 0.12);
+        }
+        .workflow-toolbar .status-pill.active {
+            color: #14532d;
+            background: rgba(22, 163, 74, 0.12);
+        }
+        .builder-shell {
+            display: grid;
+            grid-template-columns: 240px minmax(0, 1fr) 240px;
+            gap: 12px;
+            height: 100%;
+            min-height: 520px;
+            width: 100%;
+        }
+        .builder-shell.hide-library {
+            grid-template-columns: minmax(0, 1fr) 240px;
+        }
+        .builder-shell.hide-library .builder-panel.library {
+            display: none;
+        }
+        .builder-shell.hide-library .canvas-shell {
+            grid-column: 1 / 2;
+        }
+        .builder-shell.hide-library .builder-panel.right {
+            grid-column: 2 / 3;
+        }
+        .builder-panel {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            overflow: auto;
+            height: 100%;
+        }
+        .builder-panel.right {
+            background: #fff;
+        }
+        .builder-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            margin: 0;
+        }
+        .block-group .builder-title {
+            margin-bottom: 8px;
+        }
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            margin: -14px -14px 12px -14px;
+            border-bottom: 1px solid var(--border);
+            background: #f1f5f9;
+        }
+        .block-group {
+            margin-bottom: 18px;
+        }
+        .block-group:last-child {
+            margin-bottom: 0;
+        }
+        .block-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: grab;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+        .block-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: rgba(37, 99, 235, 0.12);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .canvas-shell {
+            position: relative;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+            height: 100%;
+        }
+        .canvas-scroll {
+            position: relative;
+            height: 100%;
+            overflow: auto;
+        }
+        .canvas-scroll.is-panning {
+            scrollbar-width: none;
+        }
+        .canvas-scroll.is-panning::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+        }
+        .canvas-toolbar {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            display: flex;
+            gap: 6px;
+            z-index: 5;
+        }
+        .canvas {
+            position: relative;
+            width: 1600px;
+            height: 900px;
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+            background-size: 32px 32px;
+            transform-origin: 0 0;
+        }
+        .canvas-scroll.is-panning {
+            cursor: grabbing;
+            user-select: none;
+        }
+        .builder-section {
+            height: 100%;
+        }
+        .nodes-layer {
+            position: absolute;
+            inset: 0;
+        }
+        .node {
+            position: absolute;
+            width: 190px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+            cursor: move;
+        }
+        .node.selected {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+        }
+        .node-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            align-items: center;
+        }
+        .node-title {
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .node-badges {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            padding: 2px 6px;
+            font-size: 10px;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #4338ca;
+            font-weight: 600;
+        }
+        .badge.ai { background: rgba(14, 116, 144, 0.12); color: #0e7490; }
+        .badge.approval { background: rgba(22, 163, 74, 0.12); color: #15803d; }
+        .badge.decision { background: rgba(180, 83, 9, 0.12); color: #b45309; }
+        .badge.trigger { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+        .badge.action { background: rgba(30, 64, 175, 0.12); color: #1e3a8a; }
+        .badge.industry { background: rgba(100, 116, 139, 0.12); color: #475569; }
+        .node-actions {
+            margin-top: 8px;
+            display: flex;
+            gap: 6px;
+        }
+        .node-actions .btn {
+            padding: 4px 6px;
+            font-size: 10px;
+        }
+        .decision-branches {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 10px;
+            color: var(--muted);
+        }
+        .pause-indicator,
+        .shield-indicator {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .pause-indicator {
+            background: rgba(22, 163, 74, 0.12);
+            color: #15803d;
+        }
+        .shield-indicator {
+            background: rgba(30, 64, 175, 0.12);
+            color: #1e40af;
+        }
+        .config-section {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .config-section label {
+            font-size: 11px;
+            color: var(--muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .config-section input[type="text"],
+        .config-section input[type="number"],
+        .config-section select,
+        .config-section input[type="range"] {
+            width: 100%;
+            font-size: 12px;
+            padding: 5px;
+            border: 1px solid #e5e7eb;
+            border-radius: 3px;
+        }
+        .empty-state {
+            font-size: 12px;
+            color: var(--muted);
+            padding: 12px;
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+        svg.connectors {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+        }
+        .connector-line {
+            stroke: #94a3b8;
+            stroke-width: 2;
+        }
+        @media (max-width: 1200px) {
+            .builder-shell {
+                grid-template-columns: 1fr;
+            }
+            .canvas {
+                min-height: 520px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">A</div>
+            <div>
+                <div class="brand-title">Automatek</div>
+                <div class="page-subtitle">Enterprise PM Suite</div>
+            </div>
+        </div>
+        <div class='nav-section'>
+            <div class='nav-title'>Project Workspace</div>
+            <a class='nav-link ' href='dashboard.html'><span class='icon'>⌂</span>Dashboard</a>
+            <a class='nav-link ' href='project-summary.html'><span class='icon'>▣</span>Project Summary</a>
+        </div>
+        <div class='nav-section'>
+            <div class='nav-title'>Documentation</div>
+            <a class='nav-link ' href='documents.html'><span class='icon'>▢</span>Documents</a>
+            <a class='nav-link ' href='dci.html'><span class='icon'>▤</span>DCI</a>
+            <a class='nav-link ' href='crs.html'><span class='icon'>◑</span>CRS</a>
+            <a class='nav-link ' href='emails.html'><span class='icon'>✉</span>Email &amp; Comms</a>
+        </div>
+        <div class='nav-section'>
+            <div class='nav-title'>Execution</div>
+            <a class='nav-link ' href='engineering.html'><span class='icon'>⚙</span>Engineering</a>
+            <a class='nav-link ' href='procurement.html'><span class='icon'>⛓</span>Procurement</a>
+            <a class='nav-link ' href='vendors.html'><span class='icon'>◴</span>Vendors</a>
+            <a class='nav-link ' href='manufacturing.html'><span class='icon'>▥</span>Manufacturing</a>
+            <a class='nav-link ' href='construction.html'><span class='icon'>▧</span>Construction</a>
+        </div>
+        <div class='nav-section'>
+            <div class='nav-title'>Control</div>
+            <a class='nav-link ' href='gantt.html'><span class='icon'>▨</span>Gantt Chart</a>
+            <a class='nav-link workflow-link active' href='workflow-builder.html'><span class='icon'>◫</span>Workflow Builder</a>
+            <a class='nav-link ' href='scurve.html'><span class='icon'>∿</span>S-Curve</a>
+            <a class='nav-link ' href='cost.html'><span class='icon'>$</span>Cost Monitoring</a>
+            <a class='nav-link ' href='ncr.html'><span class='icon'>!</span>NCR Management</a>
+            <a class='nav-link ' href='customer.html'><span class='icon'>◔</span>Customer Panel</a>
+            <a class='nav-link ' href='audit.html'><span class='icon'>◷</span>Audit Logs</a>
+        </div>
+        <div class='nav-section'>
+            <div class='nav-title'>Administration</div>
+            <a class='nav-link ' href='clients.html'><span class='icon'>◎</span>Client Master</a>
+            <a class='nav-link ' href='projects.html'><span class='icon'>▦</span>Project Master</a>
+            
+            
+            <a class='nav-link ' href='settings.html'><span class='icon'>⚒</span>Settings</a>
+        </div>
+    </aside>
+    <div class="content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-button" type="button" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke="#1f2a37" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <div class="project-select">
+                    <label for="projectSelector" class="page-subtitle">Project</label>
+                    <select id="projectSelector" aria-label="Select active project">
+                        <option>PRJ-2045 | Atlas Modular Plant</option>
+                        <option>PRJ-2046 | Orion Compressor Skid</option>
+                        <option>PRJ-2047 | Vega Fabrication Yard</option>
+                    </select>
+                </div>
+                <span class="status-pill">On Track</span>
+            </div>
+            <div class="topbar-right">
+                <button class="icon-button" type="button" id="assistantToggle" aria-label="AI assistant panel">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="4" y="6" width="16" height="12" rx="2" stroke="#1f2a37" stroke-width="1.6" />
+                        <circle cx="9" cy="12" r="1.2" stroke="#1f2a37" stroke-width="1.6" />
+                        <circle cx="15" cy="12" r="1.2" stroke="#1f2a37" stroke-width="1.6" />
+                        <path d="M8 16h8" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round" />
+                        <path d="M12 6V4" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                </button>
+                <button class="icon-button" type="button" aria-label="Notifications">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 3a5 5 0 00-5 5v2.2c0 .8-.3 1.6-.9 2.2L5 13.5h14l-1.1-1.1c-.6-.6-.9-1.4-.9-2.2V8a5 5 0 00-5-5z" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9.5 17a2.5 2.5 0 005 0" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <div class="profile" id="profileMenu">
+                    <button class="profile-btn" type="button" aria-haspopup="true" aria-expanded="false">
+                        <div class="profile-avatar" aria-hidden="true">RP</div>
+                        <div>
+                            <div style="font-size: 12px; font-weight: 600;">Rohit Paul</div>
+                            <div class="page-subtitle">Program Director</div>
+                        </div>
+                    </button>
+                    <div class="profile-menu" role="menu">
+                        <a href="pages-profile.html">My Profile</a>
+                        <a href="settings.html">Account Settings</a>
+                        <a href="audit.html">Recent Activity</a>
+                        <a href="auth-logout.html">Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-body workflow-builder">
+            <main class="page">
+                <section class="page-header">
+                    <div>
+                        <h1>Workflow Builder</h1>
+                        <div class="page-subtitle">Design automation flows for EPC, DCI, AFC, NCR, and procurement processes.</div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="workflow-toolbar">
+                        <button class="btn" id="saveWorkflow">Save Workflow</button>
+                        <button class="btn" id="validateWorkflow">Validate</button>
+                        <button class="btn" id="testRun">Test Run</button>
+                        <button class="btn" id="versionHistory">Version History</button>
+                        <button class="btn ghost" id="deleteWorkflow">Delete</button>
+                        <span class="spacer"></span>
+                        <button class="btn" id="toggleLibrary">Hide Block Library</button>
+                        <span class="status-pill" id="workflowStatus">Draft</span>
+                    </div>
+                </section>
+
+                <section class="card builder-section" id="builderSection">
+                    <div class="builder-shell">
+                        <aside class="builder-panel library">
+                            <div class="panel-header">
+                                <div class="builder-title">Block Library</div>
+                            </div>
+                            <div class="block-group">
+                                <div class="builder-title">AI Actions</div>
+                                <div class="block-item" draggable="true" data-type="ai" data-label="Analyze Document">
+                                    <span class="block-icon">AI</span> Analyze Document
+                                </div>
+                                <div class="block-item" draggable="true" data-type="ai" data-label="Generate Project Summary">
+                                    <span class="block-icon">AI</span> Generate Project Summary
+                                </div>
+                                <div class="block-item" draggable="true" data-type="ai" data-label="Compare Revisions">
+                                    <span class="block-icon">AI</span> Compare Revisions
+                                </div>
+                                <div class="block-item" draggable="true" data-type="ai" data-label="Evaluate Quotation">
+                                    <span class="block-icon">AI</span> Evaluate Quotation
+                                </div>
+                                <div class="block-item" draggable="true" data-type="ai" data-label="Predict Delay">
+                                    <span class="block-icon">AI</span> Predict Delay
+                                </div>
+                                <div class="block-item" draggable="true" data-type="ai" data-label="Suggest Mitigation">
+                                    <span class="block-icon">AI</span> Suggest Mitigation
+                                </div>
+                            </div>
+                            <div class="block-group">
+                                <div class="builder-title">System Actions</div>
+                                <div class="block-item" draggable="true" data-type="action" data-label="Create DCI Entry">
+                                    <span class="block-icon">SY</span> Create DCI Entry
+                                </div>
+                                <div class="block-item" draggable="true" data-type="action" data-label="Send Email">
+                                    <span class="block-icon">SY</span> Send Email
+                                </div>
+                                <div class="block-item" draggable="true" data-type="action" data-label="Send Reminder">
+                                    <span class="block-icon">SY</span> Send Reminder
+                                </div>
+                                <div class="block-item" draggable="true" data-type="action" data-label="Update Gantt Chart">
+                                    <span class="block-icon">SY</span> Update Gantt Chart
+                                </div>
+                                <div class="block-item" draggable="true" data-type="action" data-label="Create Procurement Item">
+                                    <span class="block-icon">SY</span> Create Procurement Item
+                                </div>
+                                <div class="block-item" draggable="true" data-type="action" data-label="Generate PO Draft">
+                                    <span class="block-icon">SY</span> Generate PO Draft
+                                </div>
+                            </div>
+                            <div class="block-group">
+                                <div class="builder-title">Decision Blocks</div>
+                                <div class="block-item" draggable="true" data-type="decision" data-label="Approval Required?">
+                                    <span class="block-icon">DC</span> Approval Required?
+                                </div>
+                                <div class="block-item" draggable="true" data-type="decision" data-label="Delay > X Days?">
+                                    <span class="block-icon">DC</span> Delay &gt; X Days?
+                                </div>
+                                <div class="block-item" draggable="true" data-type="decision" data-label="Cost > Budget?">
+                                    <span class="block-icon">DC</span> Cost &gt; Budget?
+                                </div>
+                                <div class="block-item" draggable="true" data-type="decision" data-label="Client Response Received?">
+                                    <span class="block-icon">DC</span> Client Response Received?
+                                </div>
+                            </div>
+                            <div class="block-group">
+                                <div class="builder-title">Human Approval</div>
+                                <div class="block-item" draggable="true" data-type="approval" data-label="Engineering Approval">
+                                    <span class="block-icon">AP</span> Engineering Approval
+                                </div>
+                                <div class="block-item" draggable="true" data-type="approval" data-label="Commercial Approval">
+                                    <span class="block-icon">AP</span> Commercial Approval
+                                </div>
+                                <div class="block-item" draggable="true" data-type="approval" data-label="Client Approval">
+                                    <span class="block-icon">AP</span> Client Approval
+                                </div>
+                            </div>
+                        </aside>
+
+                        <section class="canvas-shell">
+                            <div class="canvas-toolbar">
+                                <button class="btn" id="zoomOut">Zoom Out</button>
+                                <button class="btn" id="zoomIn">Zoom In</button>
+                                <button class="btn" id="resetZoom">Reset</button>
+                            </div>
+                            <div class="canvas-scroll" id="canvasScroll">
+                                <div class="canvas" id="canvas">
+                                    <svg class="connectors" id="connectors"></svg>
+                                    <div class="nodes-layer" id="nodesLayer"></div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <aside class="builder-panel right">
+                            <div class="panel-header">
+                                <div class="builder-title">Block Configuration</div>
+                            </div>
+                            <div id="configPanel" class="empty-state">Select a block to configure its settings.</div>
+                        </aside>
+                    </div>
+                </section>
+            </main>
+
+            <aside class="assistant-panel" id="assistantPanel">
+                <div class="assistant-header">
+                    <div>
+                        <div class="assistant-title">AI Assistant</div>
+                        <div class="page-subtitle">Project-aware insights and actions</div>
+                    </div>
+                    <button class="icon-button" type="button" id="assistantClose" aria-label="Close assistant">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6l-12 12" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="assistant-content">
+                    <div class="assistant-card">
+                        <div class="section-title">AI Summary</div>
+                        <div class="page-subtitle">Pending client approvals: 3 DCI items. Vendor delay risk: Vega Fabricators (+6 days). Cost incurred: $18.6M.</div>
+                    </div>
+                    <div class="assistant-card">
+                        <div class="section-title">Suggested Actions</div>
+                        <div class="list-item">Escalate DCI approvals to client director</div>
+                        <div class="list-item">Issue expedite RFQ for mechanical package</div>
+                        <div class="list-item">Update Gantt with revised fabrication ETA</div>
+                    </div>
+                    <div class="assistant-card">
+                        <div class="section-title">Recent Queries</div>
+                        <div class="list-item">What is pending from client?</div>
+                        <div class="list-item">Which vendor is delayed?</div>
+                        <div class="list-item">How much cost incurred till date?</div>
+                    </div>
+                </div>
+                <div class="assistant-chat">
+                    <input type="text" placeholder="Ask the AI Assistant..." aria-label="AI assistant prompt">
+                    <button class="btn primary" type="button">Send</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+</div>
+
+<script src="assets/epc-ui.js"></script>
+<script>
+    const state = {
+        workflow: {
+            name: "EPC Project Intake - AFC Review",
+            industry: "Oil & Gas",
+            status: "Draft"
+        },
+        blocks: [],
+        connections: []
+    };
+
+    const blockTemplates = {
+        industry: { badge: "Industry" },
+        trigger: { badge: "Trigger" },
+        ai: { badge: "AI" },
+        decision: { badge: "Decision" },
+        approval: { badge: "Approval" },
+        action: { badge: "Action" }
+    };
+
+    const nodesLayer = document.getElementById("nodesLayer");
+    const connectorsSvg = document.getElementById("connectors");
+    const configPanel = document.getElementById("configPanel");
+    const canvas = document.getElementById("canvas");
+    const canvasScroll = document.getElementById("canvasScroll");
+    const builderShell = document.querySelector(".builder-shell");
+    const toggleLibrary = document.getElementById("toggleLibrary");
+    const builderSection = document.getElementById("builderSection");
+    let selectedId = null;
+    let connectFrom = null;
+    let zoomLevel = 1;
+    let isPanning = false;
+    let panStartX = 0;
+    let panStartY = 0;
+    let panScrollLeft = 0;
+    let panScrollTop = 0;
+
+    function createBlock({ type, label, x, y, settings = {} }) {
+        const id = "block-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+        const block = { id, type, label, x, y, settings };
+        state.blocks.push(block);
+        renderBlock(block);
+        renderConnections();
+    }
+
+    function renderBlock(block) {
+        const node = document.createElement("div");
+        node.className = "node";
+        node.style.left = block.x + "px";
+        node.style.top = block.y + "px";
+        node.dataset.id = block.id;
+
+        const headerRight = block.type === "approval"
+            ? `<span class="pause-indicator">II</span>`
+            : block.type === "decision"
+                ? `<span class="shield-indicator">Q</span>`
+                : `<span class="shield-indicator">•</span>`;
+
+        const badges = [];
+        badges.push(`<span class="badge ${block.type}">${blockTemplates[block.type].badge}</span>`);
+
+        node.innerHTML = `
+            <div class="node-header">
+                <div class="node-title">${block.label}</div>
+                ${headerRight}
+            </div>
+            <div class="node-badges">${badges.join("")}</div>
+            ${block.type === "decision" ? `<div class="decision-branches"><span>Yes</span><span>No</span></div>` : ""}
+            <div class="node-actions">
+                <button class="btn" data-action="connect">Connect</button>
+                <button class="btn ghost" data-action="delete">Delete</button>
+            </div>
+        `;
+
+        node.addEventListener("mousedown", (event) => {
+            if (event.target.closest("button")) return;
+            const startX = event.clientX;
+            const startY = event.clientY;
+            const startLeft = parseFloat(node.style.left);
+            const startTop = parseFloat(node.style.top);
+
+            const onMove = (moveEvent) => {
+                const dx = (moveEvent.clientX - startX) / zoomLevel;
+                const dy = (moveEvent.clientY - startY) / zoomLevel;
+                node.style.left = startLeft + dx + "px";
+                node.style.top = startTop + dy + "px";
+                const blockState = state.blocks.find(b => b.id === block.id);
+                if (blockState) {
+                    blockState.x = startLeft + dx;
+                    blockState.y = startTop + dy;
+                }
+                renderConnections();
+            };
+
+            const onUp = () => {
+                document.removeEventListener("mousemove", onMove);
+                document.removeEventListener("mouseup", onUp);
+            };
+
+            document.addEventListener("mousemove", onMove);
+            document.addEventListener("mouseup", onUp);
+        });
+
+        node.addEventListener("click", () => {
+            selectBlock(block.id);
+            if (connectFrom && connectFrom !== block.id) {
+                state.connections.push({ from: connectFrom, to: block.id });
+                connectFrom = null;
+                renderConnections();
+                renderBlocks();
+            }
+        });
+
+        node.querySelector('[data-action="connect"]').addEventListener("click", (event) => {
+            event.stopPropagation();
+            if (connectFrom && connectFrom !== block.id) {
+                state.connections.push({ from: connectFrom, to: block.id });
+                connectFrom = null;
+                renderConnections();
+                renderBlocks();
+                return;
+            }
+            connectFrom = block.id;
+            renderBlocks();
+        });
+
+        node.querySelector('[data-action="delete"]').addEventListener("click", (event) => {
+            event.stopPropagation();
+            deleteBlock(block.id);
+        });
+
+        nodesLayer.appendChild(node);
+    }
+
+    function renderBlocks() {
+        nodesLayer.innerHTML = "";
+        state.blocks.forEach(renderBlock);
+        if (selectedId) {
+            const selectedNode = nodesLayer.querySelector(`[data-id="${selectedId}"]`);
+            if (selectedNode) selectedNode.classList.add("selected");
+        }
+        if (connectFrom) {
+            const connectNode = nodesLayer.querySelector(`[data-id="${connectFrom}"]`);
+            if (connectNode) connectNode.classList.add("selected");
+        }
+    }
+
+    function selectBlock(id) {
+        selectedId = id;
+        renderBlocks();
+        renderConfigPanel();
+    }
+
+    function deleteBlock(id) {
+        state.blocks = state.blocks.filter(b => b.id !== id);
+        state.connections = state.connections.filter(c => c.from !== id && c.to !== id);
+        if (selectedId === id) {
+            selectedId = null;
+            configPanel.innerHTML = "Select a block to configure its settings.";
+            configPanel.className = "empty-state";
+        }
+        renderBlocks();
+        renderConnections();
+    }
+
+    function renderConnections() {
+        connectorsSvg.innerHTML = "";
+        connectorsSvg.setAttribute("width", canvas.offsetWidth);
+        connectorsSvg.setAttribute("height", canvas.offsetHeight);
+        const canvasRect = canvas.getBoundingClientRect();
+        state.connections.forEach(conn => {
+            const fromNode = nodesLayer.querySelector(`[data-id="${conn.from}"]`);
+            const toNode = nodesLayer.querySelector(`[data-id="${conn.to}"]`);
+            if (!fromNode || !toNode) return;
+            const fromRect = fromNode.getBoundingClientRect();
+            const toRect = toNode.getBoundingClientRect();
+            const x1 = (fromRect.right - canvasRect.left) / zoomLevel;
+            const y1 = (fromRect.top + fromRect.height / 2 - canvasRect.top) / zoomLevel;
+            const x2 = (toRect.left - canvasRect.left) / zoomLevel;
+            const y2 = (toRect.top + toRect.height / 2 - canvasRect.top) / zoomLevel;
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            const midX = (x1 + x2) / 2;
+            path.setAttribute("d", `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`);
+            path.setAttribute("fill", "none");
+            path.setAttribute("class", "connector-line");
+            connectorsSvg.appendChild(path);
+        });
+    }
+
+    function renderConfigPanel() {
+        const block = state.blocks.find(b => b.id === selectedId);
+        if (!block) return;
+        configPanel.className = "";
+        const base = `
+            <div class="config-section">
+                <h3 class="section-title">${block.label}</h3>
+                <div class="page-subtitle">Block type: ${blockTemplates[block.type].badge}</div>
+            </div>
+        `;
+        let content = "";
+        if (block.type === "industry") {
+            content = `
+                <div class="config-section">
+                    <label>Industry</label>
+                    <select id="configIndustry">
+                        <option>Oil &amp; Gas</option>
+                        <option>Manufacturing</option>
+                        <option>Real Estate</option>
+                    </select>
+                </div>
+            `;
+        }
+        if (block.type === "trigger") {
+            content = `
+                <div class="config-section">
+                    <label>Event name</label>
+                    <input type="text" value="${block.label}" readonly>
+                </div>
+            `;
+        }
+        if (block.type === "ai") {
+            content = `
+                <div class="config-section">
+                    <label>AI confidence threshold</label>
+                    <input type="range" min="50" max="99" value="${block.settings.threshold || 82}">
+                </div>
+                <div class="config-section">
+                    <label>Output type</label>
+                    <select>
+                        <option>Summary</option>
+                        <option>Comparison</option>
+                        <option>Analysis</option>
+                    </select>
+                </div>
+            `;
+        }
+        if (block.type === "decision") {
+            content = `
+                <div class="config-section">
+                    <label>Condition</label>
+                    <select>
+                        <option>Delay &gt; X Days</option>
+                        <option>Cost &gt; Budget</option>
+                        <option>Client Response Received</option>
+                    </select>
+                </div>
+                <div class="config-section">
+                    <label>Threshold</label>
+                    <input type="number" value="${block.settings.threshold || 7}">
+                </div>
+            `;
+        }
+        if (block.type === "approval") {
+            content = `
+                <div class="config-section">
+                    <label>Approver role</label>
+                    <select>
+                        <option>Engineering Manager</option>
+                        <option>Commercial Director</option>
+                        <option>Client Representative</option>
+                    </select>
+                </div>
+                <div class="config-section">
+                    <label>Escalation days</label>
+                    <input type="number" value="${block.settings.escalation || 2}">
+                </div>
+            `;
+        }
+        if (block.type === "action") {
+            content = `
+                <div class="config-section">
+                    <label>Email template</label>
+                    <select>
+                        <option>DCI Notification</option>
+                        <option>RFQ Reminder</option>
+                        <option>NCR Update</option>
+                    </select>
+                </div>
+                <div class="config-section">
+                    <label>Include attachments</label>
+                    <select>
+                        <option>Yes</option>
+                        <option>No</option>
+                    </select>
+                </div>
+            `;
+        }
+        configPanel.innerHTML = base + content;
+        if (block.type === "industry") {
+            const configIndustry = document.getElementById("configIndustry");
+            if (configIndustry) {
+                configIndustry.value = state.workflow.industry;
+                configIndustry.addEventListener("change", (event) => {
+                    state.workflow.industry = event.target.value;
+                    workspaceIndustry.value = state.workflow.industry;
+                    block.label = `Select Industry (${state.workflow.industry})`;
+                    renderBlocks();
+                });
+            }
+        }
+    }
+
+    document.querySelectorAll(".block-item").forEach(item => {
+        item.addEventListener("dragstart", (event) => {
+            event.dataTransfer.setData("text/plain", JSON.stringify({
+                type: item.dataset.type,
+                label: item.dataset.label
+            }));
+        });
+    });
+
+    canvas.addEventListener("dragover", (event) => {
+        event.preventDefault();
+    });
+
+    canvas.addEventListener("drop", (event) => {
+        event.preventDefault();
+        const data = JSON.parse(event.dataTransfer.getData("text/plain"));
+        const rect = canvas.getBoundingClientRect();
+        createBlock({
+            type: data.type,
+            label: data.label,
+            x: (event.clientX - rect.left) / zoomLevel,
+            y: (event.clientY - rect.top) / zoomLevel,
+            settings: {}
+        });
+        renderBlocks();
+    });
+
+    canvasScroll.addEventListener("mousedown", (event) => {
+        if (event.target.closest(".node") || event.target.closest("button")) return;
+        isPanning = true;
+        canvasScroll.classList.add("is-panning");
+        panStartX = event.clientX;
+        panStartY = event.clientY;
+        panScrollLeft = canvasScroll.scrollLeft;
+        panScrollTop = canvasScroll.scrollTop;
+    });
+
+    document.addEventListener("mousemove", (event) => {
+        if (!isPanning) return;
+        const dx = event.clientX - panStartX;
+        const dy = event.clientY - panStartY;
+        canvasScroll.scrollLeft = panScrollLeft - dx;
+        canvasScroll.scrollTop = panScrollTop - dy;
+    });
+
+    document.addEventListener("mouseup", () => {
+        if (!isPanning) return;
+        isPanning = false;
+        canvasScroll.classList.remove("is-panning");
+    });
+
+    document.getElementById("zoomIn").addEventListener("click", () => {
+        zoomLevel = Math.min(1.4, zoomLevel + 0.1);
+        canvas.style.transform = `scale(${zoomLevel})`;
+        renderConnections();
+    });
+    document.getElementById("zoomOut").addEventListener("click", () => {
+        zoomLevel = Math.max(0.6, zoomLevel - 0.1);
+        canvas.style.transform = `scale(${zoomLevel})`;
+        renderConnections();
+    });
+    document.getElementById("resetZoom").addEventListener("click", () => {
+        zoomLevel = 1;
+        canvas.style.transform = "scale(1)";
+        renderConnections();
+    });
+
+    document.getElementById("saveWorkflow").addEventListener("click", () => {
+        alert("Workflow saved (dummy).");
+    });
+    document.getElementById("validateWorkflow").addEventListener("click", () => {
+        alert("Workflow validated (dummy).");
+    });
+    document.getElementById("testRun").addEventListener("click", () => {
+        alert("Test run started (dummy).");
+    });
+    document.getElementById("versionHistory").addEventListener("click", () => {
+        alert("Version history opened (dummy).");
+    });
+    document.getElementById("deleteWorkflow").addEventListener("click", () => {
+        alert("Workflow deleted (dummy).");
+    });
+
+    toggleLibrary.addEventListener("click", () => {
+        const isHidden = builderShell.classList.toggle("hide-library");
+        toggleLibrary.textContent = isHidden ? "Show Block Library" : "Hide Block Library";
+        renderConnections();
+    });
+
+    function resizeBuilderSection() {
+        if (!builderSection) return;
+        const rect = builderSection.getBoundingClientRect();
+        const topOffset = Math.max(rect.top, 0);
+        const height = Math.max(520, window.innerHeight - topOffset - 24);
+        builderSection.style.height = height + "px";
+    }
+
+    let resizeRaf = null;
+    function scheduleResize() {
+        if (resizeRaf) return;
+        resizeRaf = requestAnimationFrame(() => {
+            resizeRaf = null;
+            resizeBuilderSection();
+        });
+    }
+    window.addEventListener("resize", scheduleResize);
+    window.addEventListener("scroll", scheduleResize, { passive: true });
+
+    function seedWorkflow() {
+        createBlock({ type: "industry", label: "Select Industry", x: 120, y: 120 });
+        createBlock({ type: "ai", label: "Generate Project Summary", x: 360, y: 120 });
+        createBlock({ type: "approval", label: "Engineering Approval", x: 610, y: 120 });
+        createBlock({ type: "action", label: "Create DCI Entry", x: 860, y: 120 });
+        createBlock({ type: "approval", label: "Client Approval", x: 1110, y: 120 });
+        state.connections = [
+            { from: state.blocks[0].id, to: state.blocks[1].id },
+            { from: state.blocks[1].id, to: state.blocks[2].id },
+            { from: state.blocks[2].id, to: state.blocks[3].id },
+            { from: state.blocks[3].id, to: state.blocks[4].id }
+        ];
+        renderBlocks();
+        renderConnections();
+    }
+
+    seedWorkflow();
+    resizeBuilderSection();
+</script>
+</body>
+</html>
